@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Knowledge AI — RAG Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <span>Knowledge<span class="brand-light">AI</span></span>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            <span>＋</span> New conversation
+        </button>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <button class="nav-item active" id="chatNav">
+            <span>◫</span> Conversations
+        </button>
+
+        <button class="nav-item" id="documentsNav">
+            <span>▤</span> Knowledge base
+        </button>
+
+        <div class="history-heading">
+            <span>RECENT CHATS</span>
+            <button id="clearChats">Clear</button>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-item" id="themeToggle">
+                ◐ Appearance
+            </button>
+
+            <div class="profile">
+                <div class="avatar">K</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal account</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span> <strong>Assistant</strong>
+            </div>
+
+            <div class="top-actions">
+                <span class="status-dot"></span>
+                <span class="status-text">System online</span>
+            </div>
+
+        </header>
+
+
+        <!-- CHAT VIEW -->
+
+        <section class="chat-view" id="chatView">
+
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-mark">✳</div>
+
+                <div class="eyebrow">YOUR KNOWLEDGE ASSISTANT</div>
+
+                <h1>Think beyond<br>what you <span>know.</span></h1>
+
+                <p>
+                    Ask questions, explore your documents,
+                    and discover insights from your knowledge.
+                </p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion" data-prompt="Summarize my uploaded documents">
+                        <span>↗</span>
+                        Summarize my documents
+                    </button>
+
+                    <button class="suggestion" data-prompt="What are the key insights in my documents?">
+                        <span>⌕</span>
+                        Find key insights
+                    </button>
+
+                    <button class="suggestion" data-prompt="Explain a complex topic simply">
+                        <span>✳</span>
+                        Explain a complex topic
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+
+        <!-- INPUT AREA -->
+
+        <div class="composer-wrapper">
+
+            <div class="composer" id="composer">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask anything about your knowledge..."
+                    rows="1"
+                ></textarea>
+
+                <div class="composer-footer">
+
+                    <div class="composer-tools">
+
+                        <label class="tool-button" for="fileInput">
+                            ＋ Attach document
+                        </label>
+
+                        <input
+                            type="file"
+                            id="fileInput"
+                            accept=".pdf,.txt,.docx"
+                            hidden
+                        />
+
+                    </div>
+
+                    <button class="send-button" id="sendButton">
+                        ↑
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="disclaimer">
+                AI can make mistakes. Verify important information.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
